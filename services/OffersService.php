@@ -8,11 +8,13 @@ class OffersService
 {
     private string $API_KEY;
     private ?string $AFF_SUB4;
+    private ?string $SITE_URL;
 
-    public function __construct(string $apiKey, ?string $affSub4)
+    public function __construct(string $apiKey, ?string $affSub4, ?string $siteUrl)
     {
         $this->API_KEY = $apiKey;
         $this->AFF_SUB4 = $affSub4;
+        $this->SITE_URL = $siteUrl;
     }
 
     /**
@@ -80,7 +82,9 @@ class OffersService
             "ip" => ServerService::getIpAddress(),
             "user_agent" => ServerService::getUserAgent(),
             "ctype" => OffersService::isMobileOrTablet() ? (int)getenv("OFFERS_CTYPE") : null,
-            "aff_sub4" => $this->AFF_SUB4
+            "aff_sub4" => $this->AFF_SUB4,
+            "lang" => ServerService::getLanguageHeader(),
+            "site" => $this->SITE_URL
         ];
     }
 }

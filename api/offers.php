@@ -10,7 +10,8 @@ $aff_sub4 = ValidationService::affSub4();
 
 $api_key = (string)getenv("OFFERS_API_KEY");
 $offers_limit = (int)getenv("OFFERS_LIMIT");
-$offers_service = new OffersService($api_key, $aff_sub4);
+$site_url = getenv("OFFERS_SITE_URL");
+$offers_service = new OffersService($api_key, $aff_sub4, $site_url);
 
 header("Content-Type: application/json");
 

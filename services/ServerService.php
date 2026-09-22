@@ -12,4 +12,9 @@ class ServerService
     {
         return $_SERVER["HTTP_USER_AGENT"];
     }
+
+    public static function getLanguageHeader(): string
+    {
+        return $_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "";
+    }
 }
